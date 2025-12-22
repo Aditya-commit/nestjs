@@ -12,6 +12,9 @@ import { GlobalModuleController } from './global_module/global_module.controller
 
 import { AllExceptionFilter } from 'libs/common/exceptions/AllExceptionFilter';
 
+
+// WE CAN ALSO DEFINE OUR GUARDS AT MODULE LEVEL USING { provider : 'APP_GUARD' , useClass : 'AuthGuard'}
+
 @Module({
   imports: [GlobalImportModule, GlobalModuleModule],
   controllers: [AppController, GlobalImportController, GlobalModuleController],

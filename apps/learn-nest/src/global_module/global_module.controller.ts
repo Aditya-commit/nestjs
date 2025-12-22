@@ -1,4 +1,4 @@
-import { Controller, ForbiddenException, Get, HttpException, HttpStatus , ExceptionFilter, NotFoundException, Param, ParseIntPipe, ParseFloatPipe, Query, ValidationPipe, Post, HttpCode, Body } from '@nestjs/common';
+import { Controller, ForbiddenException, Get, HttpException, HttpStatus , ExceptionFilter, NotFoundException, Param, ParseIntPipe, ParseFloatPipe, Query, ValidationPipe, Post, HttpCode, Body, UseGuards } from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
 import { isInstance } from 'class-validator';
 
@@ -8,7 +8,11 @@ import { ValidationDTO } from '../dto/vaildation-pipe.dto';
 import { GlobalModuleService } from './global_module.service';
 import { verifyOtpDTO } from '../dto/otp-verify.dto';
 
+import { AuthGuard } from '../guards/auth/auth.guard';
+import { StatusGuard } from '../guards/status/status.guard';
+
 @Controller('global-module')
+@UseGuards(AuthGuard , StatusGuard)
 export class GlobalModuleController {
     constructor(private readonly globalModuleService : GlobalModuleService){}
 
