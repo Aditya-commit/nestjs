@@ -1,7 +1,11 @@
-import { ArgumentMetadata, Injectable, PipeTransform } from '@nestjs/common';
+// THIS CUSTOM VALIDATER IS ONLY FOR LEARNING PURPOSE
+
+// IN REAL WORLD PROJECTS WE WILL ALWAYS USE THE ValidationPipe PROVIDED BY NESTJS OUT-OF-THE-BOX TO ENFORCE THE RULES DEFINED IN THE DTO(s)
+
+
+import { ArgumentMetadata, BadRequestException, Injectable, PipeTransform } from '@nestjs/common';
 import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
-
 
 // IN REAL WORLD PROJECTS WE WON'T BE CREATING OUR OWN GENERIC VALIDATION CLASSES AS WE ARE ALREADY PROVIDED BY NEST JS (ValidationPipe())
 
@@ -21,9 +25,10 @@ export class CustomValidationPipe implements PipeTransform {
 
     if(errors.length > 0){
       
-      const errorArr = [errors.map(error => ({property : error.property}))]
-
-      return errorArr;
+      let errorArr : string[] = [];
+      errors.map(error => errorArr.push(error.property))
+      
+      throw new BadRequestException(errorArr);
     }
 
     return value;

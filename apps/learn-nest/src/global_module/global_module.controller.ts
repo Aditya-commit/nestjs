@@ -1,4 +1,4 @@
-import { Controller, ForbiddenException, Get, HttpException, HttpStatus , ExceptionFilter, NotFoundException, Param, ParseIntPipe, ParseFloatPipe, Query } from '@nestjs/common';
+import { Controller, ForbiddenException, Get, HttpException, HttpStatus , ExceptionFilter, NotFoundException, Param, ParseIntPipe, ParseFloatPipe, Query, ValidationPipe, Post, HttpCode, Body } from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
 import { isInstance } from 'class-validator';
 
@@ -6,6 +6,7 @@ import { CustomValidationPipe } from '../custom-validation/custom-validation.pip
 import { ValidationDTO } from '../dto/vaildation-pipe.dto';
 
 import { GlobalModuleService } from './global_module.service';
+import { verifyOtpDTO } from '../dto/otp-verify.dto';
 
 @Controller('global-module')
 export class GlobalModuleController {
@@ -48,7 +49,22 @@ export class GlobalModuleController {
 
     @Get('/pipe-dto')
     async learnDto(@Query(new CustomValidationPipe()) query : ValidationDTO){
-
         return 'Everything worked well';
+    }
+
+
+    @Get('/builtin-validation')
+    async builtInValidation(@Query(ValidationPipe) userDetails : ValidationDTO){
+        return 'this is the built in validation pipe';
+    }
+
+    @Post('/verify-otp')
+    async verifyOtp(@Body(ValidationPipe) otpDetails : verifyOtpDTO){
+        
+        const otp = parseInt(otpDetails.otp)
+        console.log(otp);
+        console.log(typeof(otp))
+        
+        return 'Otp verified successfully';
     }
 }
