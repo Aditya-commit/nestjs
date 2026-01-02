@@ -1,4 +1,4 @@
-import { Controller, ForbiddenException, Get, HttpException, HttpStatus , ExceptionFilter, NotFoundException, Param, ParseIntPipe, ParseFloatPipe, Query, ValidationPipe, Post, HttpCode, Body, UseGuards, Ip, Req } from '@nestjs/common';
+import { Controller, ForbiddenException, Get, HttpException, HttpStatus , ExceptionFilter, NotFoundException, Param, ParseIntPipe, ParseFloatPipe, Query, ValidationPipe, Post, HttpCode, Body, UseGuards, Ip, Req, Inject } from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
 import { isInstance } from 'class-validator';
 import { Request } from 'express';
@@ -12,11 +12,12 @@ import { verifyOtpDTO } from '../dto/otp-verify.dto';
 import { AuthGuard } from '../guards/auth/auth.guard';
 import { StatusGuard } from '../guards/status/status.guard';
 import { Origin } from '../decorator/origin/origin.decorator';
+import type { InitService } from '../init-service/init-service.interface';
 
 @Controller('global-module')
 @UseGuards(AuthGuard , StatusGuard)
 export class GlobalModuleController {
-    constructor(private readonly globalModuleService : GlobalModuleService){}
+    constructor(private readonly globalModuleService : GlobalModuleService , @Inject('InitService') private readonly initService : InitService){}
 
     @Get('/greet')
     greetUser():string{
@@ -81,5 +82,10 @@ export class GlobalModuleController {
         console.log('I am decorator');
         console.log(req);
         return 23;
+    }
+
+    @Get('/app')
+    initApp() : string {
+        return this.initService.initApp();
     }
 }
