@@ -23,7 +23,6 @@ export class AllExceptionFilter implements ExceptionFilter {
             response.status(exception.getStatus()).json(exception.getResponse())
         }
         else{
-
             response.status(400).json({message: 'This is entirely custom filter exception'});
         }
     }

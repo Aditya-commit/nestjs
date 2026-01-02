@@ -11,8 +11,9 @@ export class StatusGuard implements CanActivate {
 
     // GET DATA FROM DB ABOUT THE USER STATUS
 
-    const status : STATUS = 'inactive';
+    const status : STATUS = 'active';
 
+    // @ts-ignore
     if(status === 'active'){
       return true;
     }

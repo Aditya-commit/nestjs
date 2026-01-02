@@ -1,6 +1,7 @@
-import { Controller, ForbiddenException, Get, HttpException, HttpStatus , ExceptionFilter, NotFoundException, Param, ParseIntPipe, ParseFloatPipe, Query, ValidationPipe, Post, HttpCode, Body, UseGuards } from '@nestjs/common';
+import { Controller, ForbiddenException, Get, HttpException, HttpStatus , ExceptionFilter, NotFoundException, Param, ParseIntPipe, ParseFloatPipe, Query, ValidationPipe, Post, HttpCode, Body, UseGuards, Ip, Req } from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
 import { isInstance } from 'class-validator';
+import { Request } from 'express';
 
 import { CustomValidationPipe } from '../custom-validation/custom-validation.pipe';
 import { ValidationDTO } from '../dto/vaildation-pipe.dto';
@@ -10,6 +11,7 @@ import { verifyOtpDTO } from '../dto/otp-verify.dto';
 
 import { AuthGuard } from '../guards/auth/auth.guard';
 import { StatusGuard } from '../guards/status/status.guard';
+import { Origin } from '../decorator/origin/origin.decorator';
 
 @Controller('global-module')
 @UseGuards(AuthGuard , StatusGuard)
@@ -70,5 +72,14 @@ export class GlobalModuleController {
         console.log(typeof(otp))
         
         return 'Otp verified successfully';
+    }
+
+    @Get('/decorator')
+    @Origin()
+    decorator(@Ip() ip : number , @Req() req) : number{
+        console.log(ip);
+        console.log('I am decorator');
+        console.log(req);
+        return 23;
     }
 }
